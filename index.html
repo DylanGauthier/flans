@@ -394,11 +394,9 @@ sendBtn.addEventListener("click", async () => {
   if (!n) return;
   sendBtn.classList.add("going");
   const names = [...chosen.keys()];
-  const lines = [...chosen].map(([name, v]) => "- " + name + " " + v.emoji).join("\n");
-  const subject = n > 1 ? "🍮 " + n + " flans choisis" : "🍮 Flan choisi : " + names[0];
-  const intro = n > 1 ? "Les flans choisis sont :" : "Le flan choisi est :";
-  const body = "Coucou,\n\n" + intro + "\n" + lines + "\n\nEnvoyé depuis Les Flans de Doudou";
-  const mailto = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const line = names.join(", ");
+  const subject = n > 1 ? n + " flans choisis" : "Flan choisi";
+  const mailto = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(line);
 
   let ok = false;
   try {
@@ -407,7 +405,7 @@ sendBtn.addEventListener("click", async () => {
     const res = await fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify({_subject: subject, Flans: names.join(", "), Message: intro + "\n" + lines, _template: "box", _captcha: "false"}),
+      body: JSON.stringify({_subject: subject, Flans: line, _captcha: "false"}),
       signal: ctrl.signal
     });
     clearTimeout(timer);
