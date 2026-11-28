@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Flans de Doudou</title>
+<meta name="description" content="Choisis ton flan, appuie sur le gros bouton.">
+<meta name="theme-color" content="#FFF3D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF3D6;
+  --milk:#FFFBF0;
+  --custard:#FFD46B;
+  --custard-deep:#FFBE3D;
+  --caramel:#B8641C;
+  --choco:#4A2410;
+  --pink:#FF8FAB;
+  --pink-deep:#FF5D8F;
+  --display:"Lilita One","Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Nunito","Avenir Next",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--body);
+  font-weight:700;
+  color:var(--choco);
+  background:
+    radial-gradient(circle at 12px 12px,rgba(184,100,28,.10) 2.5px,transparent 3px) 0 0/34px 34px,
+    radial-gradient(120% 60% at 50% 0%,#FFE39A 0%,transparent 60%),
+    var(--cream);
+  min-height:100vh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  overflow-x:hidden;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 250px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding:34px 0 14px}
+.kicker{
+  display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--milk);border:2.5px solid var(--choco);border-radius:999px;
+  padding:6px 14px;box-shadow:0 3px 0 var(--choco);
+  transform:rotate(-3deg);
+  animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;
+}
+h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(50px,15.5vw,84px);line-height:.92;margin:18px 0 0;
+  letter-spacing:.01em;
+  color:var(--custard-deep);
+  -webkit-text-stroke:3px var(--choco);
+  paint-order:stroke fill;
+  text-shadow:0 5px 0 var(--choco);
+}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*70ms + 120ms)}
+h1 .l2{color:var(--pink)}
+h1 .small{font-size:.5em;color:var(--milk);-webkit-text-stroke-width:2.5px;text-shadow:0 4px 0 var(--choco);margin:0 .12em}
+
+.flan{width:min(64vw,250px);margin:6px auto -6px;display:block;animation:pop .8s .5s cubic-bezier(.3,1.6,.5,1) both;cursor:pointer}
+.flan .jelly{transform-origin:120px 172px;animation:wobble 2.6s ease-in-out infinite}
+.flan.boing .jelly{animation:boing .7s cubic-bezier(.3,1.5,.5,1)}
+.flan .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.flan .shadow{transform-origin:120px 186px;animation:shadow 2.6s ease-in-out infinite}
+
+.lede{font-size:18px;line-height:1.35;margin:10px auto 0;max-width:20em;animation:fade .7s .9s both}
+.lede b{font-weight:900;background:linear-gradient(transparent 58%,var(--custard) 58%)}
+
+.float{position:absolute;font-size:26px;animation:floaty 5s ease-in-out infinite;pointer-events:none;opacity:.9}
+.f1{left:2%;top:120px;animation-delay:-1s}
+.f2{right:3%;top:96px;font-size:22px;animation-delay:-2.5s}
+.f3{left:9%;top:300px;font-size:20px;animation-delay:-3.4s}
+.f4{right:8%;top:320px;animation-delay:-.4s}
+
+/* ---------- sections ---------- */
+section{margin-top:30px}
+h2{
+  font-family:var(--display);font-weight:400;font-size:30px;line-height:1;margin:0 0 4px;
+  display:flex;align-items:center;gap:10px;
+}
+h2 .n{
+  flex:none;display:grid;place-items:center;width:44px;height:44px;font-size:22px;
+  background:var(--custard);border:2.5px solid var(--choco);border-radius:50%;
+  box-shadow:0 3px 0 var(--choco);transform:rotate(-8deg);
+}
+.sub{margin:0 0 14px 54px;font-size:14px;opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{
+  position:relative;display:flex;align-items:center;gap:8px;text-align:left;
+  font:inherit;font-weight:900;font-size:15px;line-height:1.15;color:var(--choco);
+  min-height:62px;padding:10px 12px;
+  background:var(--milk);border:2.5px solid var(--choco);border-radius:20px;
+  box-shadow:0 5px 0 var(--choco);
+  transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background .2s;
+  opacity:0;transform:translateY(18px) scale(.94);
+}
+.item.in{opacity:1;transform:none;transition:opacity .45s calc(var(--i)*45ms),transform .5s calc(var(--i)*45ms) cubic-bezier(.3,1.5,.5,1),box-shadow .18s,background .2s}
+.item.in.ready{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background .2s}
+.item .e{flex:none;font-size:24px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.item.wide{grid-column:1/-1}
+.item:active{transform:translateY(4px);box-shadow:0 1px 0 var(--choco)}
+.item.sel{background:var(--custard);transform:rotate(-1.5deg) scale(1.03);box-shadow:0 7px 0 var(--choco)}
+.item.sel .e{transform:scale(1.35) rotate(-12deg);animation:jig 1.2s ease-in-out infinite}
+.item.sel::after{
+  content:"♥";position:absolute;top:-12px;right:-8px;
+  display:grid;place-items:center;width:30px;height:30px;font-size:15px;color:#fff;
+  background:var(--pink-deep);border:2.5px solid var(--choco);border-radius:50%;
+  animation:pop .4s cubic-bezier(.3,1.8,.5,1) both;
+}
+
+footer{text-align:center;margin-top:44px;font-size:13px;opacity:.65}
+
+/* ---------- send bar ---------- */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:10;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  background:var(--pink);
+  border-top:3px solid var(--choco);
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -10px 30px rgba(74,36,16,.18);
+  transform:translateY(115%);
+  transition:transform .55s cubic-bezier(.3,1.4,.5,1);
+}
+.bar.up{transform:none}
+.bar-in{max-width:524px;margin:0 auto}
+.count{text-align:center;font-size:15px;font-weight:900;margin-bottom:8px}
+.count span{display:inline-block}
+.count span.swap{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.picked{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-height:76px;overflow-y:auto;margin-bottom:12px;padding:2px}
+.picked button{font:inherit;font-size:13px;font-weight:900;color:var(--choco);background:var(--milk);border:2px solid var(--choco);border-radius:999px;padding:3px 10px;animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+.picked button::after{content:" ×";opacity:.55}
+
+.send{
+  position:relative;overflow:hidden;display:block;width:100%;
+  font-family:var(--display);font-size:clamp(17px,5.5vw,28px);letter-spacing:.02em;color:#fff;white-space:nowrap;
+  -webkit-text-stroke:2px var(--choco);paint-order:stroke fill;text-shadow:0 3px 0 var(--choco);
+  padding:18px 12px 16px;
+  background:
+    radial-gradient(circle at 20% 0%,rgba(255,255,255,.55),transparent 42%),
+    repeating-linear-gradient(-45deg,transparent 0 16px,rgba(255,255,255,.14) 16px 32px),
+    linear-gradient(#FFC94D,#FF9A2E 55%,#F2741B);
+  background-size:auto,64px 64px,auto;
+  border:3.5px solid var(--choco);border-radius:22px;
+  box-shadow:0 9px 0 var(--choco),0 9px 0 4px rgba(74,36,16,.0),0 0 0 0 rgba(255,255,255,.8);
+  animation:stripes 1.6s linear infinite,pulse 1.8s ease-in-out infinite;
+  transition:transform .12s,box-shadow .12s;
+}
+.send::before{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:28%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-22deg);animation:shine 2.4s ease-in-out infinite;
+}
+.send .lbl{position:relative;display:inline-flex;align-items:center;gap:.35em}
+.send .lbl i{font-style:normal;-webkit-text-stroke:0;text-shadow:none;display:inline-block;animation:jig 1s ease-in-out infinite}
+.send .lbl i:last-child{animation-delay:-.5s}
+.send:active{transform:translateY(8px);box-shadow:0 1px 0 var(--choco)}
+.send.going{animation:stripes .4s linear infinite,shake .35s linear infinite;pointer-events:none}
+
+/* ---------- overlay ---------- */
+.over{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(circle at 50% 35%,#FFE8A6,var(--pink) 95%);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.over.show{opacity:1;visibility:visible}
+.card{
+  width:100%;max-width:420px;text-align:center;
+  background:var(--milk);border:3.5px solid var(--choco);border-radius:32px;
+  padding:46px 22px 24px;box-shadow:0 10px 0 var(--choco);
+  transform:scale(.6) rotate(-6deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1);
+}
+.over.show .card{transform:none}
+.card .big{font-size:84px;line-height:1;display:inline-block;animation:bounce 1s cubic-bezier(.3,1.5,.5,1) infinite alternate}
+.card h3{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;margin:10px 0 8px;color:var(--pink-deep);-webkit-text-stroke:2px var(--choco);paint-order:stroke fill;text-shadow:0 3px 0 var(--choco)}
+.card p{margin:0 0 18px;font-size:17px;line-height:1.35}
+.card p b{font-weight:900;background:linear-gradient(transparent 58%,var(--custard) 58%)}
+.card ul{list-style:none;margin:0 0 18px;padding:0;font-size:16px;font-weight:900;line-height:1.5;max-height:34vh;overflow-y:auto}
+.btn{
+  display:inline-block;font:inherit;font-weight:900;font-size:16px;color:var(--choco);text-decoration:none;
+  background:var(--custard);border:2.5px solid var(--choco);border-radius:999px;
+  padding:12px 22px;box-shadow:0 5px 0 var(--choco);margin:4px;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--choco)}
+.btn.ghost{background:var(--milk)}
+.addr{display:block;margin-top:14px;font-size:13px;opacity:.7;word-break:break-all}
+[hidden]{display:none!important}
+
+.confetti{position:fixed;top:-50px;z-index:30;pointer-events:none;animation:fall linear forwards}
+
+/* ---------- keyframes ---------- */
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-14deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-10deg) scale(.7)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes wobble{0%,100%{transform:skewX(-3.5deg) scaleY(1)}50%{transform:skewX(3.5deg) scaleY(.97)}}
+@keyframes boing{0%{transform:scale(1,1)}25%{transform:scale(1.18,.72)}50%{transform:scale(.86,1.2)}75%{transform:scale(1.06,.94)}100%{transform:scale(1,1)}}
+@keyframes shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.05)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+@keyframes jig{0%,100%{transform:scale(1.3) rotate(-12deg)}50%{transform:scale(1.3) rotate(12deg)}}
+@keyframes stripes{to{background-position:0 0,64px 0,0 0}}
+@keyframes pulse{0%,100%{box-shadow:0 9px 0 var(--choco),0 0 0 0 rgba(255,255,255,.85)}60%{box-shadow:0 9px 0 var(--choco),0 0 0 14px rgba(255,255,255,0)}}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+@keyframes shake{0%,100%{transform:translate(0,4px) rotate(0)}25%{transform:translate(-3px,4px) rotate(-1deg)}75%{transform:translate(3px,4px) rotate(1deg)}}
+@keyframes bounce{from{transform:translateY(0) scale(1.05,.92)}to{transform:translateY(-22px) scale(.96,1.06)}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .item{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="float f1" aria-hidden="true">💛</span>
+    <span class="float f2" aria-hidden="true">✨</span>
+    <span class="float f3" aria-hidden="true">🍮</span>
+    <span class="float f4" aria-hidden="true">💗</span>
+
+    <span class="kicker">la carte la plus tremblotante</span>
+    <h1 aria-label="Les Flans de Doudou">
+      <span style="--i:0">Les</span> <span style="--i:1">Flans</span><br>
+      <span class="small" style="--i:2">de</span><span class="l2" style="--i:3">Doudou</span>
+    </h1>
+
+    <svg class="flan" id="mascot" viewBox="0 0 240 200" role="img" aria-label="Un petit flan qui tremblote">
+      <ellipse class="shadow" cx="120" cy="186" rx="96" ry="8" fill="#4A2410" opacity=".14"/>
+      <ellipse cx="120" cy="172" rx="106" ry="15" fill="#fff" stroke="#4A2410" stroke-width="4"/>
+      <g class="jelly">
+        <path d="M52 164Q50 172 61 172H179Q190 172 188 164L168 70Q166 56 152 56H88Q74 56 72 70Z" fill="#FFD46B" stroke="#4A2410" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M72 72Q74 56 90 56H150Q166 56 168 72Q170 85 160 87Q153 89 152 101Q151 112 143 112Q135 112 135 99Q135 89 126 89Q117 89 117 98Q117 122 107 122Q98 122 98 101Q98 88 88 88Q72 88 72 72Z" fill="#B8641C" stroke="#4A2410" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M86 66Q96 62 108 63" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="86" cy="150" rx="9" ry="5.5" fill="#FF8FAB" opacity=".85"/>
+        <ellipse cx="154" cy="150" rx="9" ry="5.5" fill="#FF8FAB" opacity=".85"/>
+        <g class="eye"><circle cx="100" cy="140" r="6" fill="#4A2410"/><circle cx="102" cy="138" r="2" fill="#fff"/></g>
+        <g class="eye"><circle cx="140" cy="140" r="6" fill="#4A2410"/><circle cx="142" cy="138" r="2" fill="#fff"/></g>
+        <path d="M112 147Q120 156 128 147" fill="none" stroke="#4A2410" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <p class="lede">Choisis <b>tes flans</b>, appuie sur le <b>gros bouton</b>, et c'est tout.</p>
+  </header>
+
+  <main id="list"></main>
+
+  <footer>Fait avec beaucoup d'œufs et un peu d'amour 🍮</footer>
+</div>
+
+<div class="bar" id="bar" aria-live="polite">
+  <div class="bar-in">
+    <div class="count"><span id="count"></span></div>
+    <div class="picked" id="picked"></div>
+    <button class="send" id="send" type="button"><span class="lbl"><i>🍮</i><span id="sendLbl">ENVOYER LE FLAN</span><i>🍮</i></span></button>
+  </div>
+</div>
+
+<div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+  <div class="card">
+    <span class="big" id="overEmoji">🍮</span>
+    <h3 id="overTitle">Flan envoyé&nbsp;!</h3>
+    <p id="overText"></p>
+    <ul id="overList"></ul>
+    <a class="btn" id="mailBtn" href="#" hidden>Ouvrir mon mail 💌</a>
+    <button class="btn ghost" id="again" type="button">Retourner aux flans</button>
+    <span class="addr" id="addr" hidden></span>
+  </div>
+</div>
+
+<script>
+const TO = "dylan.gauthier.dg@gmail.com";
+
+const CATS = [
+  {id:"classiques", name:"Les classiques", icon:"🍮", sub:"Ceux qui ne déçoivent jamais", pre:"Flan ", items:[
+    ["Vanille","🌼"],["Caramel Beurre Salé","🧈"],["Café","☕"],["Cannelle","🍂"],["Marbré","🌀"],
+    ["Spéculos","🧡"],["Tiramisu","☁️"],["Frangipane","👑"],["Tatin","🍎"]]},
+  {id:"chocolat", name:"Team chocolat", icon:"🍫", sub:"Pour les jours sérieux", pre:"Flan ", items:[
+    ["Chocolat","🍫"],["Pur Chocolat Ghana 80 %","🖤"],["Brownie Chocolat","🧁"],["Choco-Banane","🍌"],
+    ["Choco-Caramel","🍯"],["Coco Chocolat","🥥"],["Poire Chocolat","🍐"],
+    ["Choco Cookie Édition Signature × Chiara Serpaggi","✨",true]]},
+  {id:"croquants", name:"Les croquants", icon:"🥜", sub:"Fruits secs et compagnie", pre:"Flan ", items:[
+    ["Amande","🤍"],["Cacahuète","🥜"],["Cajou","🌙"],["Noisette","🐿️"],["Crousty Noisette","💥"],
+    ["Pécan","🤎"],["Pistache","💚"],["Sésame","🌾"],["Marron","🌰"],["Coco","🥥"]]},
+  {id:"fruits", name:"Les fruités", icon:"🍓", sub:"Un peu de soleil dedans", pre:"Flan ", items:[
+    ["Abricot Romarin","🍑"],["Citron Meringue","🍋"],["Fraise","🍓"],["Fraise Basilic","🌿"],
+    ["Framboise","💗"],["Mangue","🥭"],["Myrtille","🫐"],["Passion","💛"]]},
+  {id:"flankies", name:"Les Flankies", icon:"🍪", sub:"Un flan + un cookie = un Flankie", pre:"Flan ", items:[
+    ["Flankie (Flan Cookie)","🍪"],["Flankie Chocolat","🍫"],["Flankie Noisette","🐿️"],
+    ["Flankie Pécan","🤎"],["Flankie Pistache","💚"]]},
+  {id:"geants", name:"Les géants", icon:"🎉", sub:"Quand un flan normal ne suffit pas", pre:"", items:[
+    ["Flan Célébration","🎉"],["Flan XXL","🤯"]]},
+  {id:"extras", name:"Et aussi", icon:"🍰", sub:"Les cousins du flan", pre:"", items:[
+    ["Cheesecake","🍰"],["Cheesecake Fraise","🍓"],["Cheesecake Framboise","💗"],["Cheesecake Pistache","💚"],
+    ["Plaque Joyeux Anniversaire","🎂",true]]}
+];
+
+const $ = s => document.querySelector(s);
+const list = $("#list"), bar = $("#bar"), picked = $("#picked"), count = $("#count"), sendLbl = $("#sendLbl"),
+      sendBtn = $("#send"), over = $("#over"), mascot = $("#mascot");
+const chosen = new Map(); /* nom complet -> {emoji, el} */
+
+/* build */
+CATS.forEach(cat => {
+  const sec = document.createElement("section"); sec.id = cat.id;
+  sec.innerHTML = `<h2><span class="n" aria-hidden="true">${cat.icon}</span>${cat.name}</h2><p class="sub">${cat.sub}</p>`;
+  const grid = document.createElement("div"); grid.className = "grid";
+  cat.items.forEach(([name, emoji, wide], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "item" + (wide ? " wide" : ""); b.style.setProperty("--i", i % 6);
+    b.setAttribute("aria-pressed", "false");
+    b.dataset.full = cat.pre + name; b.dataset.emoji = emoji;
+    const e = document.createElement("span"); e.className = "e"; e.textContent = emoji; e.setAttribute("aria-hidden","true");
+    const t = document.createElement("span"); t.textContent = name;
+    b.append(e, t);
+    b.addEventListener("click", () => pick(b));
+    grid.appendChild(b);
+  });
+  sec.appendChild(grid); list.appendChild(sec);
+});
+
+/* reveal on scroll */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    setTimeout(() => en.target.classList.add("ready"), 900);
+    io.unobserve(en.target);
+  }), {rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".item").forEach(el => io.observe(el));
+
+} else {
+  document.querySelectorAll(".item").forEach(el => el.classList.add("in","ready"));
+}
+
+/* select (plusieurs flans possibles) */
+function pick(b) {
+  const name = b.dataset.full;
+  if (chosen.has(name)) chosen.delete(name); else chosen.set(name, {emoji: b.dataset.emoji, el: b});
+  const on = chosen.has(name);
+  b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  renderBar();
+  if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+}
+function renderBar() {
+  const n = chosen.size;
+  picked.textContent = "";
+  chosen.forEach((v, name) => {
+    const t = document.createElement("button");
+    t.type = "button"; t.textContent = v.emoji + " " + name;
+    t.setAttribute("aria-label", "Retirer " + name);
+    t.addEventListener("click", () => pick(v.el));
+    picked.appendChild(t);
+  });
+  picked.scrollTop = picked.scrollHeight;
+  count.textContent = n > 1 ? n + " flans dans le panier à câlins" : "1 flan choisi";
+  count.classList.remove("swap"); void count.offsetWidth; count.classList.add("swap");
+  sendLbl.textContent = n > 1 ? "ENVOYER LES FLANS" : "ENVOYER LE FLAN";
+  bar.classList.toggle("up", n > 0);
+}
+
+/* mascot boing */
+mascot.addEventListener("click", () => {
+  mascot.classList.remove("boing"); void mascot.getBoundingClientRect(); mascot.classList.add("boing");
+  setTimeout(() => mascot.classList.remove("boing"), 750);
+});
+
+/* confetti */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const bits = ["🍮","🍮","🍮","💛","💗","✨", ...[...chosen.values()].map(v => v.emoji)];
+  for (let i = 0; i < 34; i++) {
+    const s = document.createElement("span");
+    s.className = "confetti"; s.textContent = bits[i % bits.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = 18 + Math.random() * 26 + "px";
+    s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    s.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    s.style.animationDuration = 1.6 + Math.random() * 1.8 + "s";
+    s.style.animationDelay = Math.random() * .5 + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4200);
+  }
+}
+
+/* send */
+sendBtn.addEventListener("click", async () => {
+  const n = chosen.size;
+  if (!n) return;
+  sendBtn.classList.add("going");
+  const names = [...chosen.keys()];
+  const lines = [...chosen].map(([name, v]) => "- " + name + " " + v.emoji).join("\n");
+  const subject = n > 1 ? "🍮 " + n + " flans choisis" : "🍮 Flan choisi : " + names[0];
+  const intro = n > 1 ? "Les flans choisis sont :" : "Le flan choisi est :";
+  const body = "Coucou,\n\n" + intro + "\n" + lines + "\n\nEnvoyé depuis Les Flans de Doudou";
+  const mailto = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+  let ok = false;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch("https://formsubmit.co/ajax/" + TO, {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({_subject: subject, Flans: names.join(", "), Message: intro + "\n" + lines, _template: "box", _captcha: "false"}),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    const data = await res.json();
+    ok = res.ok && String(data.success) === "true";
+  } catch (e) { ok = false; }
+
+  sendBtn.classList.remove("going");
+  const mailBtn = $("#mailBtn"), addr = $("#addr"), ul = $("#overList");
+  $("#overEmoji").textContent = n > 1 ? "🍮" : [...chosen.values()][0].emoji;
+  ul.textContent = "";
+  chosen.forEach((v, name) => { const li = document.createElement("li"); li.textContent = v.emoji + " " + name; ul.appendChild(li); });
+  if (ok) {
+    $("#overTitle").textContent = n > 1 ? "Flans envoyés !" : "Flan envoyé !";
+    $("#overText").textContent = "Le message est parti. Il ne reste plus qu'à attendre :";
+    mailBtn.hidden = true; addr.hidden = true;
+    confetti();
+  } else {
+    $("#overTitle").textContent = "Presque !";
+    $("#overText").textContent = "Le message est prêt, il reste juste à l'envoyer depuis ton appli mail :";
+    mailBtn.href = mailto; mailBtn.hidden = false;
+    addr.textContent = "Destinataire : " + TO; addr.hidden = false;
+  }
+  over.classList.add("show");
+});
+
+$("#mailBtn").addEventListener("click", confetti);
+$("#again").addEventListener("click", () => over.classList.remove("show"));
+</script>
+</body>
+</html>
